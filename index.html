@@ -894,165 +894,6 @@
         .fade-out-up { animation: fadeOutUp 0.5s forwards ease-in; }
         @keyframes fadeOutUp { 0% { opacity: 1; transform: translateY(-50%); } 100% { opacity: 0; transform: translateY(-70%); } }
 
-        /* === CONTADOR GIGANTE / COMPACTO Y MODAL DE REINICIO (EXCLUSIVO TABLET 17 EN TIEMPO REAL) === */
-        .t17-counter-display {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform-origin: right center;
-            translate: -50% -50%;
-            scale: 1;
-            z-index: 120;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255, 255, 255, 0.88);
-            border: 2.5px solid #b39c6e;
-            border-radius: 18px;
-            padding: 12px 32px;
-            box-shadow: 0 9px 25px rgba(0, 0, 0, 0.22), 0 0 0 4px rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(6px);
-            pointer-events: none;
-            transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.45s ease,
-                        background-color 0.45s ease;
-        }
-        .t17-counter-number {
-            font-size: clamp(3.5rem, 9vw, 7.25rem);
-            font-weight: 900;
-            line-height: 1;
-            color: #1a1a1a;
-            text-shadow: 1.5px 2px 0px #daccaa;
-            letter-spacing: -1px;
-        }
-        .t17-counter-label {
-            font-size: clamp(0.65rem, 1.1vw, 0.85rem);
-            font-weight: 800;
-            color: #7a6843;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-top: 3px;
-            line-height: 1.1;
-        }
-        .t17-counter-display.is-compact {
-            top: 50%;
-            left: calc(100% - clamp(3.5rem, 9vw, 7.25rem));
-            translate: -100% -50%;
-            scale: 0.78;
-            background: rgba(255, 255, 255, 0.94);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-        }
-
-        /* Modal Emergente de Reinicio del Contador (Tablet 17) */
-        .t17-reset-modal-backdrop {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.55);
-            backdrop-filter: blur(4px);
-            z-index: 2500;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .t17-reset-modal-backdrop.active {
-            display: flex;
-        }
-        .t17-reset-modal-card {
-            background: #ffffff;
-            border: 2.5px solid #b39c6e;
-            border-radius: 18px;
-            padding: 28px 32px;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-            text-align: center;
-            animation: fadeIn 0.22s ease;
-        }
-        .t17-reset-modal-title {
-            color: #222222;
-            font-size: 1.3rem;
-            font-weight: 800;
-            margin: 0 0 22px 0;
-            line-height: 1.35;
-        }
-        .t17-reset-modal-actions {
-            display: flex;
-            gap: 14px;
-            justify-content: center;
-        }
-        .t17-btn {
-            flex: 1;
-            padding: 12px 20px;
-            border-radius: 10px;
-            font-size: 1.02rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-            border: none;
-            outline: none;
-        }
-        .t17-btn:active {
-            transform: scale(0.97);
-        }
-        .t17-btn-confirm {
-            background: #b39c6e;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(179, 156, 110, 0.35);
-        }
-        .t17-btn-confirm:hover {
-            background: #968157;
-        }
-        .t17-btn-cancel {
-            background: #f2efe9;
-            color: #444444;
-            border: 1.5px solid #daccaa;
-        }
-        .t17-btn-cancel:hover {
-            background: #e6dfd2;
-        }
-        .t17-code-input {
-            width: 100%;
-            padding: 12px 16px;
-            font-size: 1.6rem;
-            font-weight: 800;
-            letter-spacing: 8px;
-            text-align: center;
-            border: 2px solid #daccaa;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            outline: none;
-            color: #111;
-            background: #faf8f5;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .t17-code-input:focus {
-            border-color: #b39c6e;
-            box-shadow: 0 0 0 3px rgba(179, 156, 110, 0.25);
-        }
-        .t17-code-error {
-            color: #e53935;
-            font-size: 0.88rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-            display: none;
-        }
-        @keyframes t17Shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
-        }
-        .t17-shake {
-            animation: t17Shake 0.35s ease;
-        }
-
         /* Contenido Trasero */
         .back-content { background: #ffffff; padding: 20px 30px 48px 30px; border-radius: 15px; width: 95%; max-width: 1200px; box-shadow: 0 5px 25px rgba(0,0,0,0.08); border: 1px solid #eaeaea; text-align: center; position: relative; height: 85%; display: flex; flex-direction: column; }
         .header-top-row { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 8px; padding: 0 140px; flex-wrap: wrap; }
@@ -2082,38 +1923,6 @@
                             <div class="live-datetime" id="live-datetime">--</div>
                         </div>
 
-                        <!-- Contador Acumulado Reiniciable (Exclusivo Tablet 17 en Tiempo Real) -->
-                        <div id="tablet17-counter-display" class="t17-counter-display" style="display: none;">
-                            <span id="tablet17-counter-number" class="t17-counter-number">0</span>
-                            <span id="tablet17-counter-label" class="t17-counter-label">PERSONAS</span>
-                        </div>
-
-                        <!-- Ventana Emergente para Reiniciar el Contador de Tablet 17 -->
-                        <div id="t17-reset-modal" class="t17-reset-modal-backdrop">
-                            <div id="t17-reset-card" class="t17-reset-modal-card">
-                                <!-- Paso 1: Confirmación -->
-                                <div id="t17-reset-step-confirm">
-                                    <h3 class="t17-reset-modal-title">¿Deseas reiniciar el contador?</h3>
-                                    <div class="t17-reset-modal-actions">
-                                        <button type="button" id="t17-btn-confirm-yes" class="t17-btn t17-btn-confirm">Sí</button>
-                                        <button type="button" id="t17-btn-confirm-cancel" class="t17-btn t17-btn-cancel">Cancelar</button>
-                                    </div>
-                                </div>
-                                <!-- Paso 2: Código de seguridad 7097 -->
-                                <div id="t17-reset-step-code" style="display: none;">
-                                    <h3 class="t17-reset-modal-title">Introduzca el código para reiniciar el contador</h3>
-                                    <form id="t17-reset-code-form" autocomplete="off">
-                                        <input type="password" id="t17-reset-code-input" class="t17-code-input" inputmode="numeric" maxlength="4" placeholder="••••">
-                                        <div id="t17-reset-error-msg" class="t17-code-error">Código incorrecto</div>
-                                        <div class="t17-reset-modal-actions">
-                                            <button type="submit" id="t17-btn-code-submit" class="t17-btn t17-btn-confirm">Reiniciar</button>
-                                            <button type="button" id="t17-btn-code-cancel" class="t17-btn t17-btn-cancel">Cancelar</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-
                         <div id="realtime-click-tooltip" class="realtime-click-tooltip">Aquí aparecerán la cantidad de personas que estén frente al mueble en tiempo real</div>
                     </div>
 
@@ -2146,7 +1955,7 @@
                         </div>
                         <div class="summary-chip">
                             <span class="suc-dot offline"></span>
-                            <span id="sucursales-count-offline">17 Offline</span>
+                            <span id="sucursales-count-offline">16 Offline</span>
                         </div>
                     </div>
                 </div>
@@ -2188,7 +1997,7 @@
         const auth = getAuth(app);
         const db = getDatabase(app);
 
-        /* --- REGISTRO MAESTRO DE LAS 17 EXHIBICIONES --- */
+        /* --- REGISTRO MAESTRO DE LAS 16 EXHIBICIONES --- */
         const monitorRegistry = {
             // 7 exhibiciones originales (Tablets 01 a 07)
             'NIDO_Redvital La Yaguara': { tabletId: 1, bgImage: 'NIDO_MONITOR fondo.jpg', zone: 2 },
@@ -2199,17 +2008,16 @@
             'MULTIMARCA_Euromercado Las Delicias': { tabletId: 6, bgImage: 'MULTIMARCA_MONITOR.jpg', zone: 2 },
             'SAVOY_Río Lomas del Sol': { tabletId: 7, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
 
-            // 10 exhibiciones nuevas (Tablets 08 a 17)
+            // 9 exhibiciones nuevas (Tablets 08 a 16)
             'SAVOY_Fresco Market Caurimare': { tabletId: 8, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
             'SAVOY_Kromi Market Mañongo': { tabletId: 9, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
-            'SAVOY_Río El Cigarral': { tabletId: 10, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
-            'SAVOY_Río El Recreo': { tabletId: 11, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
-            'SAVOY_Supermercado Baratta': { tabletId: 12, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
-            'SAVOY_Kromi Market Prebo': { tabletId: 13, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
-            'MAGGI_Inversiones Yar-Yur (El Parral)': { tabletId: 14, bgImage: 'MAGGI_MONITOR.jpg', zone: 2 },
-            'MAGGI_Inversiones Yar-Yur (El Bosque)': { tabletId: 15, bgImage: 'MAGGI_MONITOR.jpg', zone: 2 },
-            'MAGGI_Inversiones Yar-Yur (Las Chimeneas)': { tabletId: 16, bgImage: 'MAGGI_MONITOR.jpg', zone: 2 },
-            'SAVOY_Inversiones Yar-Yur': { tabletId: 17, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 }
+            'SAVOY_Río El Recreo': { tabletId: 10, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
+            'SAVOY_Supermercado Baratta': { tabletId: 11, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
+            'SAVOY_Kromi Market Prebo': { tabletId: 12, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
+            'MAGGI_Inversiones Yar-Yur (El Parral)': { tabletId: 13, bgImage: 'MAGGI_MONITOR.jpg', zone: 2 },
+            'MAGGI_Inversiones Yar-Yur (El Bosque)': { tabletId: 14, bgImage: 'MAGGI_MONITOR.jpg', zone: 2 },
+            'MAGGI_Inversiones Yar-Yur (Las Chimeneas)': { tabletId: 15, bgImage: 'MAGGI_MONITOR.jpg', zone: 2 },
+            'SAVOY_Río El Cigarral': { tabletId: 16, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 }
         };
 
         const configZonas = {
@@ -2334,12 +2142,12 @@
             toggleAppView(0);
         });
 
-        /* --- ESTADO GLOBAL DE MAPA EN VIVO (17 EXHIBICIONES) --- */
+        /* --- ESTADO GLOBAL DE MAPA EN VIVO (16 EXHIBICIONES) --- */
         let liveTabletCounts = {};
         let liveTabletStatuses = {};
         let statsEventosPorTablet = {};
         let statsUptimePorTablet = {};
-        for (let i = 1; i <= 17; i++) {
+        for (let i = 1; i <= 16; i++) {
             liveTabletCounts[i] = 0;
             liveTabletStatuses[i] = "OFFLINE";
             statsEventosPorTablet[i] = [];
@@ -2507,104 +2315,8 @@
             });
         }
 
-        let t17AcumuladoActual = 0;
-        const t17ContadorPersonasRef = ref(db, 'muebles/tablet_17/contador_personas');
-        let t17PresenciaTimer = null;
-        let t17AusenciaTimer = null;
-
-        function renderizarContadorT17(valor) {
-            const valLimpio = (typeof valor === 'number' && !isNaN(valor) && valor >= 0) ? Math.floor(valor) : 0;
-            t17AcumuladoActual = valLimpio;
-            const numEl = document.getElementById('tablet17-counter-number');
-            const labelEl = document.getElementById('tablet17-counter-label');
-            if (numEl) numEl.textContent = String(valLimpio);
-            if (labelEl) labelEl.textContent = valLimpio === 1 ? 'PERSONA' : 'PERSONAS';
-        }
-
-        function registrarPresenciaContadorT17(conteoEstable) {
-            if (!conteoEstable || conteoEstable <= 0) return;
-            runTransaction(t17ContadorPersonasRef, (estado) => {
-                const actual = (estado && typeof estado === 'object')
-                    ? estado
-                    : { valor: 0, sesionActiva: false, maxEnSesion: 0 };
-                const valorActual = (typeof actual.valor === 'number' && !isNaN(actual.valor) && actual.valor >= 0)
-                    ? Math.floor(actual.valor)
-                    : 0;
-                const sesionActiva = !!actual.sesionActiva;
-                const maxPrevio = sesionActiva ? (actual.maxEnSesion || 0) : 0;
-
-                // Si la persona sigue en la misma visita (no aumentó el máximo simultáneo), no volver a sumar
-                if (sesionActiva && conteoEstable <= maxPrevio) {
-                    return;
-                }
-
-                const nuevasPersonas = conteoEstable - maxPrevio;
-                return {
-                    valor: valorActual + nuevasPersonas,
-                    sesionActiva: true,
-                    maxEnSesion: conteoEstable,
-                    ultimaActualizacion: Date.now()
-                };
-            }).catch(() => {});
-        }
-
-        function cerrarSesionContadorT17() {
-            runTransaction(t17ContadorPersonasRef, (estado) => {
-                if (!estado || typeof estado !== 'object' || !estado.sesionActiva) {
-                    return;
-                }
-                const valorActual = (typeof estado.valor === 'number' && !isNaN(estado.valor) && estado.valor >= 0)
-                    ? Math.floor(estado.valor)
-                    : 0;
-                return {
-                    valor: valorActual,
-                    sesionActiva: false,
-                    maxEnSesion: 0,
-                    ultimaActualizacion: Date.now()
-                };
-            }).catch(() => {});
-        }
-
-        function procesarCambioConteoT17(nuevoConteo) {
-            if (nuevoConteo > 0) {
-                if (t17AusenciaTimer) {
-                    clearTimeout(t17AusenciaTimer);
-                    t17AusenciaTimer = null;
-                }
-                if (t17PresenciaTimer) clearTimeout(t17PresenciaTimer);
-                const conteoObjetivo = nuevoConteo;
-                t17PresenciaTimer = setTimeout(() => {
-                    t17PresenciaTimer = null;
-                    if ((liveTabletCounts[17] || 0) >= conteoObjetivo) {
-                        registrarPresenciaContadorT17(conteoObjetivo);
-                    }
-                }, 800);
-            } else {
-                if (t17PresenciaTimer) {
-                    clearTimeout(t17PresenciaTimer);
-                    t17PresenciaTimer = null;
-                }
-                if (!t17AusenciaTimer) {
-                    // Esperar 3.5s continuos sin rostros antes de dar por finalizada la visita
-                    t17AusenciaTimer = setTimeout(() => {
-                        t17AusenciaTimer = null;
-                        if ((liveTabletCounts[17] || 0) === 0) {
-                            cerrarSesionContadorT17();
-                        }
-                    }, 3500);
-                }
-            }
-        }
-
         function initGlobalMapListeners() {
-            // Escuchar nodo dedicado y aislado para el contador acumulado de la Tablet 17 (solo lectura en este listener)
-            onValue(t17ContadorPersonasRef, (snapshot) => {
-                const data = snapshot.val();
-                const val = (data && typeof data.valor === 'number') ? data.valor : 0;
-                renderizarContadorT17(val);
-            });
-
-            for (let i = 1; i <= 17; i++) {
+            for (let i = 1; i <= 16; i++) {
                 let numFormat = i.toString().padStart(2, '0');
                 
                 // 1. Escuchar la cantidad de personas
@@ -2612,12 +2324,7 @@
                 onValue(globalEstadoQuery, (snapshot) => {
                     const data = snapshot.val();
                     const nuevoConteo = (data && typeof data.conteoActual === 'number') ? data.conteoActual : 0;
-                    const conteoPrevio = liveTabletCounts[i];
                     liveTabletCounts[i] = nuevoConteo;
-
-                    if (i === 17 && nuevoConteo !== conteoPrevio) {
-                        procesarCambioConteoT17(nuevoConteo);
-                    }
 
                     updateMapMarkers();
                     actualizarPulsoPanelInfo();
@@ -2636,7 +2343,7 @@
                     }
                 });
 
-                // 3. Escuchar eventos históricos para el panel de Estadísticas Generales (17 líneas)
+                // 3. Escuchar eventos históricos para el panel de Estadísticas Generales (16 líneas)
                 const statsEventosRef = ref(db, `muebles/tablet_${numFormat}/eventos`);
                 onValue(statsEventosRef, (snapshot) => {
                     if (snapshot.exists()) {
