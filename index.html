@@ -2419,12 +2419,6 @@
                 overlayEl.classList.remove('fade-out-up');
             }
             document.getElementById('live-timer').classList.remove('recorded');
-            const t17CounterEl = document.getElementById('tablet17-counter-display');
-            if (t17CounterEl) {
-                t17CounterEl.style.display = 'none';
-                t17CounterEl.classList.remove('is-compact');
-            }
-            if (typeof cerrarModalReinicioT17 === 'function') cerrarModalReinicioT17();
         }
 
         document.getElementById('btn-volver-mapa').addEventListener('click', () => {
@@ -2517,19 +2511,6 @@
             tabletActualEnGrafico = zoneId;
             currentMonitorTabletId = config.tabletId;
 
-            const t17CounterEl = document.getElementById('tablet17-counter-display');
-            if (t17CounterEl) {
-                if (config.tabletId === 17) {
-                    t17CounterEl.style.display = 'flex';
-                    t17CounterEl.classList.remove('is-compact');
-                    renderizarContadorT17(t17AcumuladoActual);
-                } else {
-                    t17CounterEl.style.display = 'none';
-                    t17CounterEl.classList.remove('is-compact');
-                }
-            }
-            if (typeof cerrarModalReinicioT17 === 'function') cerrarModalReinicioT17();
-
             viewState = 'CAL_MONTH';
             currentViewDate = initialDate ? new Date(initialDate) : new Date();
             currentMetric = 'count';
@@ -2553,9 +2534,6 @@
                     actualizarSiluetas(zoneId, data.conteoActual);
                     conteosActuales[zoneId] = data.conteoActual;
                     if (!isInitialLoad) updateLiveOverlay();
-                    else if (config.tabletId === 17 && t17CounterEl) {
-                        t17CounterEl.classList.toggle('is-compact', data.conteoActual > 0);
-                    }
                 }
             });
             activeFirebaseListeners.push(unsubEstado);
@@ -2594,17 +2572,17 @@
 
         const retailNodes = [
             // Carabobo (4 exhibiciones en 3 sedes: Kromi Prebo [NIDO + SAVOY], Kromi Mañongo [SAVOY], Redvital San Diego [NIDO])
-            { id: 1, sucursal: "Kromi Market Prebo", estadoNombre: "Carabobo", estadoId: "ve-ca", lat: 10.2225, lon: -68.0160, logo: "logo-KROMI.jpg", images: [ { src: "NIDO.png" }, { src: "SAVOY.png" } ], tabletIds: [5, 13] },
+            { id: 1, sucursal: "Kromi Market Prebo", estadoNombre: "Carabobo", estadoId: "ve-ca", lat: 10.2225, lon: -68.0160, logo: "logo-KROMI.jpg", images: [ { src: "NIDO.png" }, { src: "SAVOY.png" } ], tabletIds: [5, 12] },
             { id: 2, sucursal: "Redvital San Diego", estadoNombre: "Carabobo", estadoId: "ve-ca", lat: 10.2540, lon: -67.9510, logo: "logo-REDVITAL.jpg", images: [ { src: "NIDO.png" } ], tabletIds: [4] },
             { id: 3, sucursal: "Kromi Market Mañongo", estadoNombre: "Carabobo", estadoId: "ve-ca", lat: 10.2464, lon: -68.0019, logo: "logo-KROMI.jpg", images: [ { src: "SAVOY.png" } ], tabletIds: [9] },
 
             // Distrito Capital (3 exhibiciones en 2 sedes: Redvital La Yaguara [NIDO + RECETAS], Río El Recreo [SAVOY])
             { id: 4, sucursal: "Redvital La Yaguara", estadoNombre: "Distrito Capital", estadoId: "ve-df", lat: 10.4772, lon: -66.9597, logo: "logo-REDVITAL.jpg", images: [ { src: "NIDO.png" }, { src: "RECETAS.png" } ], tabletIds: [1, 3] },
-            { id: 5, sucursal: "Río El Recreo", estadoNombre: "Distrito Capital", estadoId: "ve-df", lat: 10.4913, lon: -66.8767, logo: "rio.png", images: [ { src: "SAVOY.png" } ], tabletIds: [11] },
+            { id: 5, sucursal: "Río El Recreo", estadoNombre: "Distrito Capital", estadoId: "ve-df", lat: 10.4913, lon: -66.8767, logo: "rio.png", images: [ { src: "SAVOY.png" } ], tabletIds: [10] },
 
             // Miranda - Área Metropolitana de Caracas (3 exhibiciones en 3 sedes: Río Lomas del Sol [SAVOY], Río El Cigarral [SAVOY], Fresco Market Caurimare [SAVOY])
             { id: 6, sucursal: "Río Lomas del Sol", estadoNombre: "Miranda", estadoId: "ve-mi", lat: 10.4474635, lon: -66.831268, logo: "rio.png", images: [ { src: "SAVOY.png" } ], tabletIds: [7] },
-            { id: 7, sucursal: "Río El Cigarral", estadoNombre: "Miranda", estadoId: "ve-mi", lat: 10.4331, lon: -66.8386, logo: "rio.png", images: [ { src: "SAVOY.png" } ], tabletIds: [10] },
+            { id: 7, sucursal: "Río El Cigarral", estadoNombre: "Miranda", estadoId: "ve-mi", lat: 10.4331, lon: -66.8386, logo: "rio.png", images: [ { src: "SAVOY.png" } ], tabletIds: [16] },
             { id: 8, sucursal: "Fresco Market Caurimare", estadoNombre: "Miranda", estadoId: "ve-mi", lat: 10.4705, lon: -66.8228, logo: "logo-FRESCO.jpg", images: [ { src: "SAVOY.png" } ], tabletIds: [8] },
 
             // Aragua (1 exhibición: Euromercado Las Delicias Maracay [MULTIMARCA])
@@ -2612,9 +2590,9 @@
 
             // Región Los Andes (2 exhibiciones en 2 sedes: Garzón Hiperahorro [MULTIMARCA], Supermercado Baratta [SAVOY])
             { id: 10, sucursal: "Garzón Hiperahorro", estadoNombre: "Táchira", estadoId: "ve-ta", lat: 7.7669, lon: -72.2250, logo: "logo-GARZON.jpg", images: [ { src: "MULTIMARCA.png" } ], tabletIds: [2] },
-            { id: 11, sucursal: "Supermercado Baratta", estadoNombre: "Táchira", estadoId: "ve-ta", lat: 7.7753, lon: -72.2147, logo: "logo-BARATTA.jpg", images: [ { src: "SAVOY.png" } ], tabletIds: [12] },
+            { id: 11, sucursal: "Supermercado Baratta", estadoNombre: "Táchira", estadoId: "ve-ta", lat: 7.7753, lon: -72.2147, logo: "logo-BARATTA.jpg", images: [ { src: "SAVOY.png" } ], tabletIds: [11] },
 
-            // Miranda - San Antonio de Los Altos (Inversiones Yar-Yur: 3 exhibiciones MAGGI + 1 exhibición SAVOY)
+            // Miranda - San Antonio de Los Altos (Inversiones Yar-Yur: 3 exhibiciones MAGGI)
             {
                 id: 12,
                 sucursal: "Inversiones Yar-Yur",
@@ -2626,10 +2604,9 @@
                 images: [
                     { src: "MAGGI.png", sucursalKey: "Inversiones Yar-Yur (El Parral)", label: "El Chacal - Parral" },
                     { src: "MAGGI.png", sucursalKey: "Inversiones Yar-Yur (El Bosque)", label: "Granja - Bosque" },
-                    { src: "MAGGI.png", sucursalKey: "Inversiones Yar-Yur (Las Chimeneas)", label: "Las Chimeneas Mañongo" },
-                    { src: "SAVOY.png", sucursalKey: "Inversiones Yar-Yur" }
+                    { src: "MAGGI.png", sucursalKey: "Inversiones Yar-Yur (Las Chimeneas)", label: "Las Chimeneas Mañongo" }
                 ],
-                tabletIds: [14, 15, 16, 17]
+                tabletIds: [13, 14, 15]
             }
         ];
 
@@ -3354,14 +3331,13 @@
                 { nombre: "SAVOY Río Lomas del Sol", tablet: "07" },
                 { nombre: "SAVOY Fresco Caurimare", tablet: "08" },
                 { nombre: "SAVOY Kromi Mañongo", tablet: "09" },
-                { nombre: "SAVOY Río El Cigarral", tablet: "10" },
-                { nombre: "SAVOY Río El Recreo", tablet: "11" },
-                { nombre: "SAVOY Baratta", tablet: "12" },
-                { nombre: "SAVOY Kromi Prebo", tablet: "13" },
-                { nombre: "MAGGI Yar-Yur El Parral", tablet: "14" },
-                { nombre: "MAGGI Yar-Yur El Bosque", tablet: "15" },
-                { nombre: "MAGGI Yar-Yur Las Chimeneas", tablet: "16" },
-                { nombre: "SAVOY Yar-Yur", tablet: "17" }
+                { nombre: "SAVOY Río El Recreo", tablet: "10" },
+                { nombre: "SAVOY Baratta", tablet: "11" },
+                { nombre: "SAVOY Kromi Prebo", tablet: "12" },
+                { nombre: "MAGGI Yar-Yur El Parral", tablet: "13" },
+                { nombre: "MAGGI Yar-Yur El Bosque", tablet: "14" },
+                { nombre: "MAGGI Yar-Yur Las Chimeneas", tablet: "15" },
+                { nombre: "SAVOY Río El Cigarral", tablet: "16" }
             ];
 
             const dbRef = ref(db);
@@ -4309,114 +4285,9 @@
         const realtimeClickTooltip = document.getElementById('realtime-click-tooltip');
         let realtimeTooltipTimer = null;
 
-        /* --- MODAL DE REINICIO DE CONTADOR (TABLET 17 EN TIEMPO REAL) --- */
-        const t17ResetModal = document.getElementById('t17-reset-modal');
-        const t17ResetCard = document.getElementById('t17-reset-card');
-        const t17StepConfirm = document.getElementById('t17-reset-step-confirm');
-        const t17StepCode = document.getElementById('t17-reset-step-code');
-        const t17BtnConfirmYes = document.getElementById('t17-btn-confirm-yes');
-        const t17BtnConfirmCancel = document.getElementById('t17-btn-confirm-cancel');
-        const t17CodeForm = document.getElementById('t17-reset-code-form');
-        const t17CodeInput = document.getElementById('t17-reset-code-input');
-        const t17ErrorMsg = document.getElementById('t17-reset-error-msg');
-        const t17BtnCodeCancel = document.getElementById('t17-btn-code-cancel');
-
-        function abrirModalReinicioT17() {
-            if (!t17ResetModal) return;
-            if (t17StepConfirm) t17StepConfirm.style.display = 'block';
-            if (t17StepCode) t17StepCode.style.display = 'none';
-            if (t17CodeInput) t17CodeInput.value = '';
-            if (t17ErrorMsg) t17ErrorMsg.style.display = 'none';
-            t17ResetModal.classList.add('active');
-        }
-
-        function cerrarModalReinicioT17() {
-            if (!t17ResetModal) return;
-            t17ResetModal.classList.remove('active');
-            if (t17CodeInput) t17CodeInput.value = '';
-            if (t17ErrorMsg) t17ErrorMsg.style.display = 'none';
-        }
-
-        if (t17BtnConfirmCancel) {
-            t17BtnConfirmCancel.addEventListener('click', (e) => {
-                e.stopPropagation();
-                cerrarModalReinicioT17();
-            });
-        }
-
-        if (t17BtnConfirmYes) {
-            t17BtnConfirmYes.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (t17StepConfirm) t17StepConfirm.style.display = 'none';
-                if (t17StepCode) t17StepCode.style.display = 'block';
-                if (t17ErrorMsg) t17ErrorMsg.style.display = 'none';
-                if (t17CodeInput) {
-                    t17CodeInput.value = '';
-                    setTimeout(() => t17CodeInput.focus(), 50);
-                }
-            });
-        }
-
-        if (t17BtnCodeCancel) {
-            t17BtnCodeCancel.addEventListener('click', (e) => {
-                e.stopPropagation();
-                cerrarModalReinicioT17();
-            });
-        }
-
-        if (t17ResetModal) {
-            t17ResetModal.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (e.target === t17ResetModal) {
-                    cerrarModalReinicioT17();
-                }
-            });
-        }
-
-        if (t17CodeForm) {
-            t17CodeForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                const codigo = t17CodeInput ? t17CodeInput.value.trim() : '';
-                if (codigo === '7097') {
-                    renderizarContadorT17(0);
-                    const conteoEnVivo = liveTabletCounts[17] || 0;
-                    set(t17ContadorPersonasRef, {
-                        valor: 0,
-                        sesionActiva: conteoEnVivo > 0,
-                        maxEnSesion: conteoEnVivo > 0 ? conteoEnVivo : 0,
-                        ultimaActualizacion: Date.now(),
-                        ultimoReinicio: Date.now()
-                    }).catch(err => console.warn("Error al reiniciar contador en Firebase:", err));
-                    update(ref(db, 'muebles/tablet_17/estado_actual'), {
-                        contadorAcumulado: 0,
-                        ultimoReinicioContador: Date.now()
-                    }).catch(() => {});
-                    cerrarModalReinicioT17();
-                } else {
-                    if (t17ErrorMsg) t17ErrorMsg.style.display = 'block';
-                    if (t17ResetCard) {
-                        t17ResetCard.classList.remove('t17-shake');
-                        void t17ResetCard.offsetWidth;
-                        t17ResetCard.classList.add('t17-shake');
-                    }
-                    if (t17CodeInput) {
-                        t17CodeInput.value = '';
-                        t17CodeInput.focus();
-                    }
-                }
-            });
-        }
-
         if (realtimeBackCard && realtimeClickTooltip) {
             realtimeBackCard.addEventListener('click', (e) => {
-                if (e.target.closest('button, a, .global-zoom-controls, #t17-reset-modal')) return;
-
-                // En la pantalla en tiempo real de la Tablet 17, abrir ventana emergente de reinicio del contador
-                if (currentMonitorTabletId === 17) {
-                    abrirModalReinicioT17();
-                    return;
-                }
+                if (e.target.closest('button, a, .global-zoom-controls')) return;
 
                 const rect = realtimeBackCard.getBoundingClientRect();
                 const scaleX = (rect.width / realtimeBackCard.offsetWidth) || 1;
@@ -4447,7 +4318,6 @@
 
         window.flipToCalendar = function() {
             if (realtimeClickTooltip) realtimeClickTooltip.classList.remove('visible');
-            cerrarModalReinicioT17();
             document.getElementById('flip-container').classList.remove('flipped');
         };
 
@@ -4471,13 +4341,9 @@
         function updateLiveOverlay() {
             const total = conteosActuales[1] + conteosActuales[2] + conteosActuales[3];
             const overlayEl = document.getElementById('live-overlay'), countEl = document.getElementById('live-count'), timerEl = document.getElementById('live-timer');
-            const t17CounterEl = document.getElementById('tablet17-counter-display');
 
             if (total > 0) {
                 clearTimeout(stopTimeout1); clearTimeout(stopTimeout2);
-                if (t17CounterEl && currentMonitorTabletId === 17) {
-                    t17CounterEl.classList.add('is-compact');
-                }
                 if (!isOverlayActive) {
                     isOverlayActive = true; overlayEl.classList.remove('fade-out-up'); overlayEl.style.display = 'flex';
                     timerEl.classList.remove('recorded'); overlayStartTime = Date.now(); overlayTimerInterval = setInterval(renderTimer, 47); 
@@ -4491,13 +4357,8 @@
                         stopTimeout2 = setTimeout(() => { 
                             overlayEl.style.display = 'none'; 
                             overlayEl.classList.remove('fade-out-up'); 
-                            if (t17CounterEl && currentMonitorTabletId === 17 && (conteosActuales[1] + conteosActuales[2] + conteosActuales[3]) === 0) {
-                                t17CounterEl.classList.remove('is-compact');
-                            }
                         }, 500); 
                     }, 1500); 
-                } else if (t17CounterEl && currentMonitorTabletId === 17) {
-                    t17CounterEl.classList.remove('is-compact');
                 }
             }
         }
@@ -4592,14 +4453,13 @@
             { id: 7,  code: 'tablet_07', brandKey: 'SAVOY',      sucursalKey: 'Río Lomas del Sol',                    sucursal: 'Río Market Lomas del Sol',             chainLogo: 'rio.png',               chainLogoAlt: 'logo-RIO.jpg',          ubicacion: 'Miranda — Caracas (Los Naranjos)',                    marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['07-Sep-2026', 'POR DEFINIR'] },
             { id: 8,  code: 'tablet_08', brandKey: 'SAVOY',      sucursalKey: 'Fresco Market Caurimare',              sucursal: 'Fresco Market Caurimare',              chainLogo: 'logo-FRESCO.jpg',       chainLogoAlt: 'logo-FRESCOMARKET.jpg', ubicacion: 'Miranda — Caracas (Av. Principal Caurimare)',         marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] },
             { id: 9,  code: 'tablet_09', brandKey: 'SAVOY',      sucursalKey: 'Kromi Market Mañongo',                 sucursal: 'Kromi Market Mañongo',                 chainLogo: 'logo-KROMI.jpg',        ubicacion: 'Carabobo — Valencia (Sector Mañongo)',                marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] },
-            { id: 10, code: 'tablet_10', brandKey: 'SAVOY',      sucursalKey: 'Río El Cigarral',                      sucursal: 'Río Market El Cigarral',               chainLogo: 'rio.png',               chainLogoAlt: 'logo-RIO.jpg',          ubicacion: 'Miranda — Caracas (Sector El Cigarral)',              marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] },
-            { id: 11, code: 'tablet_11', brandKey: 'SAVOY',      sucursalKey: 'Río El Recreo',                        sucursal: 'Río Market El Recreo',                 chainLogo: 'rio.png',               chainLogoAlt: 'logo-RIO.jpg',          ubicacion: 'Distrito Capital — Caracas (C.C. El Recreo)',         marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] },
-            { id: 12, code: 'tablet_12', brandKey: 'SAVOY',      sucursalKey: 'Supermercado Baratta',                 sucursal: 'Supermercado Baratta (Ferrero Tamayo)',chainLogo: 'logo-BARATTA.jpg',      ubicacion: 'Táchira / Mérida — Av. Ferrero Tamayo',               marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] },
-            { id: 13, code: 'tablet_13', brandKey: 'SAVOY',      sucursalKey: 'Kromi Market Prebo',                   sucursal: 'Kromi Market Prebo',                   chainLogo: 'logo-KROMI.jpg',        ubicacion: 'Carabobo — Valencia (Av. Prebo)',                     marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] },
-            { id: 14, code: 'tablet_14', brandKey: 'MAGGI',      sucursalKey: 'Inversiones Yar-Yur (El Parral)',      sucursal: 'Inversiones Yar-Yur (El Parral)',      chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos (Provisional)',    marca: 'MAGGI',      img: 'MAGGI.png',      instalacion: ['POR DEFINIR'] },
-            { id: 15, code: 'tablet_15', brandKey: 'MAGGI',      sucursalKey: 'Inversiones Yar-Yur (El Bosque)',      sucursal: 'Inversiones Yar-Yur (El Bosque)',      chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos (Provisional)',    marca: 'MAGGI',      img: 'MAGGI.png',      instalacion: ['POR DEFINIR'] },
-            { id: 16, code: 'tablet_16', brandKey: 'MAGGI',      sucursalKey: 'Inversiones Yar-Yur (Las Chimeneas)',  sucursal: 'Inversiones Yar-Yur (Las Chimeneas)',  chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos (Provisional)',    marca: 'MAGGI',      img: 'MAGGI.png',      instalacion: ['POR DEFINIR'] },
-            { id: 17, code: 'tablet_17', brandKey: 'SAVOY',      sucursalKey: 'Inversiones Yar-Yur',                  sucursal: 'Inversiones Yar-Yur',                  chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos',                  marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] }
+            { id: 10, code: 'tablet_10', brandKey: 'SAVOY',      sucursalKey: 'Río El Recreo',                        sucursal: 'Río Market El Recreo',                 chainLogo: 'rio.png',               chainLogoAlt: 'logo-RIO.jpg',          ubicacion: 'Distrito Capital — Caracas (C.C. El Recreo)',         marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] },
+            { id: 11, code: 'tablet_11', brandKey: 'SAVOY',      sucursalKey: 'Supermercado Baratta',                 sucursal: 'Supermercado Baratta (Ferrero Tamayo)',chainLogo: 'logo-BARATTA.jpg',      ubicacion: 'Táchira / Mérida — Av. Ferrero Tamayo',               marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] },
+            { id: 12, code: 'tablet_12', brandKey: 'SAVOY',      sucursalKey: 'Kromi Market Prebo',                   sucursal: 'Kromi Market Prebo',                   chainLogo: 'logo-KROMI.jpg',        ubicacion: 'Carabobo — Valencia (Av. Prebo)',                     marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] },
+            { id: 13, code: 'tablet_13', brandKey: 'MAGGI',      sucursalKey: 'Inversiones Yar-Yur (El Parral)',      sucursal: 'Inversiones Yar-Yur (El Parral)',      chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos (Provisional)',    marca: 'MAGGI',      img: 'MAGGI.png',      instalacion: ['POR DEFINIR'] },
+            { id: 14, code: 'tablet_14', brandKey: 'MAGGI',      sucursalKey: 'Inversiones Yar-Yur (El Bosque)',      sucursal: 'Inversiones Yar-Yur (El Bosque)',      chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos (Provisional)',    marca: 'MAGGI',      img: 'MAGGI.png',      instalacion: ['POR DEFINIR'] },
+            { id: 15, code: 'tablet_15', brandKey: 'MAGGI',      sucursalKey: 'Inversiones Yar-Yur (Las Chimeneas)',  sucursal: 'Inversiones Yar-Yur (Las Chimeneas)',  chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos (Provisional)',    marca: 'MAGGI',      img: 'MAGGI.png',      instalacion: ['POR DEFINIR'] },
+            { id: 16, code: 'tablet_16', brandKey: 'SAVOY',      sucursalKey: 'Río El Cigarral',                      sucursal: 'Río Market El Cigarral',               chainLogo: 'rio.png',               chainLogoAlt: 'logo-RIO.jpg',          ubicacion: 'Miranda — Caracas (Sector El Cigarral)',              marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] }
         ];
 
         const mesesInstalacionMap = {
@@ -4798,7 +4658,7 @@
         }
 
         /* =========================================================
-           SISTEMA DE ESTADÍSTICAS GENERALES (17 LÍNEAS SUPERPUESTAS)
+           SISTEMA DE ESTADÍSTICAS GENERALES (16 LÍNEAS SUPERPUESTAS)
            ========================================================= */
         const MESES_NOMBRES_STATS = [
             'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -4815,14 +4675,13 @@
             { tabletId: 7,  brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'rio.png',              chainTitle: 'Río',                 sucursalName: 'Río Lomas del Sol',                   estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#8E0000', colorVarSucursal: '#0D3B10', colorVarEstado: '#3B2818' },
             { tabletId: 8,  brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'logo-FRESCO.jpg',      chainTitle: 'Fresco Market',       sucursalName: 'Fresco Market Caurimare',             estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#C62828', colorVarSucursal: '#6B8E23', colorVarEstado: '#5C4033' },
             { tabletId: 9,  brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'logo-KROMI.jpg',       chainTitle: 'Kromi',               sucursalName: 'Kromi Market Mañongo',                estadoId: 've-ca', estadoNombre: 'Carabobo',         colorVarMarca: '#E53935', colorVarSucursal: '#29B6F6', colorVarEstado: '#9C6B3B' },
-            { tabletId: 10, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'rio.png',              chainTitle: 'Río',                 sucursalName: 'Río El Cigarral',                     estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FF1744', colorVarSucursal: '#1B5E20', colorVarEstado: '#7F5A3C' },
-            { tabletId: 11, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'rio.png',              chainTitle: 'Río',                 sucursalName: 'Río El Recreo',                       estadoId: 've-df', estadoNombre: 'Distrito Capital', colorVarMarca: '#E64A19', colorVarSucursal: '#2E7D32', colorVarEstado: '#C5A880' },
-            { tabletId: 12, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'logo-BARATTA.jpg',     chainTitle: 'Baratta',             sucursalName: 'Supermercado Baratta',                estadoId: 've-ta', estadoNombre: 'Táchira',          colorVarMarca: '#FF6E40', colorVarSucursal: '#E53935', colorVarEstado: '#B39C6E' },
-            { tabletId: 13, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'logo-KROMI.jpg',       chainTitle: 'Kromi',               sucursalName: 'Kromi Market Prebo',                  estadoId: 've-ca', estadoNombre: 'Carabobo',         colorVarMarca: '#AD1457', colorVarSucursal: '#4DD0E1', colorVarEstado: '#C8AD7F' },
-            { tabletId: 14, brandKey: 'MAGGI',      brandTitle: 'MAGGI',           brandImg: 'MAGGI.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur (El Parral)',     estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#F9A825', colorVarSucursal: '#7A5C38', colorVarEstado: '#968157' },
-            { tabletId: 15, brandKey: 'MAGGI',      brandTitle: 'MAGGI',           brandImg: 'MAGGI.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur (El Bosque)',     estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FDD835', colorVarSucursal: '#9E7F56', colorVarEstado: '#B39C6E' },
-            { tabletId: 16, brandKey: 'MAGGI',      brandTitle: 'MAGGI',           brandImg: 'MAGGI.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur (Las Chimeneas)', estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FFEE58', colorVarSucursal: '#B39C6E', colorVarEstado: '#C9B38C' },
-            { tabletId: 17, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur',                 estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#D32F2F', colorVarSucursal: '#D1B88A', colorVarEstado: '#DFC9A6' }
+            { tabletId: 10, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'rio.png',              chainTitle: 'Río',                 sucursalName: 'Río El Recreo',                       estadoId: 've-df', estadoNombre: 'Distrito Capital', colorVarMarca: '#E64A19', colorVarSucursal: '#2E7D32', colorVarEstado: '#C5A880' },
+            { tabletId: 11, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'logo-BARATTA.jpg',     chainTitle: 'Baratta',             sucursalName: 'Supermercado Baratta',                estadoId: 've-ta', estadoNombre: 'Táchira',          colorVarMarca: '#FF6E40', colorVarSucursal: '#E53935', colorVarEstado: '#B39C6E' },
+            { tabletId: 12, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'logo-KROMI.jpg',       chainTitle: 'Kromi',               sucursalName: 'Kromi Market Prebo',                  estadoId: 've-ca', estadoNombre: 'Carabobo',         colorVarMarca: '#AD1457', colorVarSucursal: '#4DD0E1', colorVarEstado: '#C8AD7F' },
+            { tabletId: 13, brandKey: 'MAGGI',      brandTitle: 'MAGGI',           brandImg: 'MAGGI.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur (El Parral)',     estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#F9A825', colorVarSucursal: '#7A5C38', colorVarEstado: '#968157' },
+            { tabletId: 14, brandKey: 'MAGGI',      brandTitle: 'MAGGI',           brandImg: 'MAGGI.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur (El Bosque)',     estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FDD835', colorVarSucursal: '#9E7F56', colorVarEstado: '#B39C6E' },
+            { tabletId: 15, brandKey: 'MAGGI',      brandTitle: 'MAGGI',           brandImg: 'MAGGI.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur (Las Chimeneas)', estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FFEE58', colorVarSucursal: '#B39C6E', colorVarEstado: '#C9B38C' },
+            { tabletId: 16, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'rio.png',              chainTitle: 'Río',                 sucursalName: 'Río El Cigarral',                     estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FF1744', colorVarSucursal: '#1B5E20', colorVarEstado: '#7F5A3C' }
         ];
 
         // Colores base por Marca
@@ -5868,7 +5727,7 @@
             if (statsFilter.category === 'estados') {
                 return hasSubSelection ? ex.colorVarEstado : (COLOR_BASE_ESTADO[ex.estadoId]?.color || ex.colorVarEstado);
             }
-            // Sin pestaña activa: usar colores por marca con variación sutil para distinguir las 17 líneas
+            // Sin pestaña activa: usar colores por marca con variación sutil para distinguir las 16 líneas
             return ex.colorVarMarca;
         }
 
@@ -6013,7 +5872,7 @@
                 labels.push(String(d));
             }
 
-            // Calcular primero las series de las 17 exhibiciones para determinar la cota máxima fija de todos los gráficos filtrados
+            // Calcular primero las series de las 16 exhibiciones para determinar la cota máxima fija de todos los gráficos filtrados
             const allSeriesMap = new Map();
             let globalSingleLineMax = 0;
             statsExhibiciones.forEach(ex => {
