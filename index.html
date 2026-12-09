@@ -1955,7 +1955,7 @@
                         </div>
                         <div class="summary-chip">
                             <span class="suc-dot offline"></span>
-                            <span id="sucursales-count-offline">16 Offline</span>
+                            <span id="sucursales-count-offline">17 Offline</span>
                         </div>
                     </div>
                 </div>
@@ -1997,7 +1997,21 @@
         const auth = getAuth(app);
         const db = getDatabase(app);
 
-        /* --- REGISTRO MAESTRO DE LAS 16 EXHIBICIONES --- */
+        /* --- MAPEO DE ID DE DASHBOARD -> NODO EN FIREBASE ---
+           La tablet física 17 se instaló en Río Lomas del Sol (tablet 07 en el dashboard),
+           y los datos registrados en Firebase como tablet_07 se muestran en el dashboard como tablet 17 (SAVOY - Inversiones Yar-Yur). */
+        const FIREBASE_TABLET_OVERRIDE = {
+            7: 17,
+            17: 7
+        };
+
+        function getFirebaseTabletNum(dashboardTabletId) {
+            const numId = Number(dashboardTabletId);
+            const fbId = FIREBASE_TABLET_OVERRIDE[numId] || numId;
+            return fbId.toString().padStart(2, '0');
+        }
+
+        /* --- REGISTRO MAESTRO DE LAS 17 EXHIBICIONES --- */
         const monitorRegistry = {
             // 7 exhibiciones originales (Tablets 01 a 07)
             'NIDO_Redvital La Yaguara': { tabletId: 1, bgImage: 'NIDO_MONITOR fondo.jpg', zone: 2 },
@@ -2008,7 +2022,7 @@
             'MULTIMARCA_Euromercado Las Delicias': { tabletId: 6, bgImage: 'MULTIMARCA_MONITOR.jpg', zone: 2 },
             'SAVOY_Río Lomas del Sol': { tabletId: 7, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
 
-            // 9 exhibiciones nuevas (Tablets 08 a 16)
+            // 10 exhibiciones nuevas (Tablets 08 a 17)
             'SAVOY_Fresco Market Caurimare': { tabletId: 8, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
             'SAVOY_Kromi Market Mañongo': { tabletId: 9, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
             'SAVOY_Río El Recreo': { tabletId: 10, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
@@ -2017,7 +2031,8 @@
             'MAGGI_Inversiones Yar-Yur (El Parral)': { tabletId: 13, bgImage: 'MAGGI_MONITOR.jpg', zone: 2 },
             'MAGGI_Inversiones Yar-Yur (El Bosque)': { tabletId: 14, bgImage: 'MAGGI_MONITOR.jpg', zone: 2 },
             'MAGGI_Inversiones Yar-Yur (Las Chimeneas)': { tabletId: 15, bgImage: 'MAGGI_MONITOR.jpg', zone: 2 },
-            'SAVOY_Río El Cigarral': { tabletId: 16, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 }
+            'SAVOY_Río El Cigarral': { tabletId: 16, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 },
+            'SAVOY_Inversiones Yar-Yur': { tabletId: 17, bgImage: 'SAVOY_MONITOR.jpg', zone: 2 }
         };
 
         const configZonas = {
@@ -2142,12 +2157,12 @@
             toggleAppView(0);
         });
 
-        /* --- ESTADO GLOBAL DE MAPA EN VIVO (16 EXHIBICIONES) --- */
+        /* --- ESTADO GLOBAL DE MAPA EN VIVO (17 EXHIBICIONES) --- */
         let liveTabletCounts = {};
         let liveTabletStatuses = {};
         let statsEventosPorTablet = {};
         let statsUptimePorTablet = {};
-        for (let i = 1; i <= 16; i++) {
+        for (let i = 1; i <= 17; i++) {
             liveTabletCounts[i] = 0;
             liveTabletStatuses[i] = "OFFLINE";
             statsEventosPorTablet[i] = [];
@@ -2316,8 +2331,8 @@
         }
 
         function initGlobalMapListeners() {
-            for (let i = 1; i <= 16; i++) {
-                let numFormat = i.toString().padStart(2, '0');
+            for (let i = 1; i <= 17; i++) {
+                let numFormat = getFirebaseTabletNum(i);
                 
                 // 1. Escuchar la cantidad de personas
                 const globalEstadoQuery = ref(db, `muebles/tablet_${numFormat}/estado_actual`);
@@ -2343,7 +2358,7 @@
                     }
                 });
 
-                // 3. Escuchar eventos históricos para el panel de Estadísticas Generales (16 líneas)
+                // 3. Escuchar eventos históricos para el panel de Estadísticas Generales (17 líneas)
                 const statsEventosRef = ref(db, `muebles/tablet_${numFormat}/eventos`);
                 onValue(statsEventosRef, (snapshot) => {
                     if (snapshot.exists()) {
@@ -2500,7 +2515,7 @@
             renderDebounceTimer = null;
 
             const zoneId = config.zone;
-            const numFormat = config.tabletId.toString().padStart(2, '0');
+            const numFormat = getFirebaseTabletNum(config.tabletId);
 
             // Iniciar en la cara solicitada (Tiempo Real desde la lista de sucursales, o Calendario desde el mapa / fecha de instalación)
             if (startInRealTime) {
@@ -2592,7 +2607,7 @@
             { id: 10, sucursal: "Garzón Hiperahorro", estadoNombre: "Táchira", estadoId: "ve-ta", lat: 7.7669, lon: -72.2250, logo: "logo-GARZON.jpg", images: [ { src: "MULTIMARCA.png" } ], tabletIds: [2] },
             { id: 11, sucursal: "Supermercado Baratta", estadoNombre: "Táchira", estadoId: "ve-ta", lat: 7.7753, lon: -72.2147, logo: "logo-BARATTA.jpg", images: [ { src: "SAVOY.png" } ], tabletIds: [11] },
 
-            // Miranda - San Antonio de Los Altos (Inversiones Yar-Yur: 3 exhibiciones MAGGI)
+            // Miranda - San Antonio de Los Altos (Inversiones Yar-Yur: 3 exhibiciones MAGGI + 1 exhibición SAVOY)
             {
                 id: 12,
                 sucursal: "Inversiones Yar-Yur",
@@ -2604,9 +2619,10 @@
                 images: [
                     { src: "MAGGI.png", sucursalKey: "Inversiones Yar-Yur (El Parral)", label: "El Chacal - Parral" },
                     { src: "MAGGI.png", sucursalKey: "Inversiones Yar-Yur (El Bosque)", label: "Granja - Bosque" },
-                    { src: "MAGGI.png", sucursalKey: "Inversiones Yar-Yur (Las Chimeneas)", label: "Las Chimeneas Mañongo" }
+                    { src: "MAGGI.png", sucursalKey: "Inversiones Yar-Yur (Las Chimeneas)", label: "Las Chimeneas Mañongo" },
+                    { src: "SAVOY.png" }
                 ],
-                tabletIds: [13, 14, 15]
+                tabletIds: [13, 14, 15, 17]
             }
         ];
 
@@ -3337,13 +3353,15 @@
                 { nombre: "MAGGI Yar-Yur El Parral", tablet: "13" },
                 { nombre: "MAGGI Yar-Yur El Bosque", tablet: "14" },
                 { nombre: "MAGGI Yar-Yur Las Chimeneas", tablet: "15" },
-                { nombre: "SAVOY Río El Cigarral", tablet: "16" }
+                { nombre: "SAVOY Río El Cigarral", tablet: "16" },
+                { nombre: "SAVOY Inversiones Yar-Yur", tablet: "17" }
             ];
 
             const dbRef = ref(db);
 
             for (const hoja of configHojas) {
-                const snapshot = await get(child(dbRef, `muebles/tablet_${hoja.tablet}/eventos`));
+                const fbTabletNum = getFirebaseTabletNum(hoja.tablet);
+                const snapshot = await get(child(dbRef, `muebles/tablet_${fbTabletNum}/eventos`));
                 let eventosArray = [];
                 if (snapshot.exists()) {
                     eventosArray = Object.values(snapshot.val()).sort((a, b) => a.timestamp - b.timestamp);
@@ -4459,7 +4477,8 @@
             { id: 13, code: 'tablet_13', brandKey: 'MAGGI',      sucursalKey: 'Inversiones Yar-Yur (El Parral)',      sucursal: 'Inversiones Yar-Yur (El Parral)',      chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos (Provisional)',    marca: 'MAGGI',      img: 'MAGGI.png',      instalacion: ['POR DEFINIR'] },
             { id: 14, code: 'tablet_14', brandKey: 'MAGGI',      sucursalKey: 'Inversiones Yar-Yur (El Bosque)',      sucursal: 'Inversiones Yar-Yur (El Bosque)',      chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos (Provisional)',    marca: 'MAGGI',      img: 'MAGGI.png',      instalacion: ['POR DEFINIR'] },
             { id: 15, code: 'tablet_15', brandKey: 'MAGGI',      sucursalKey: 'Inversiones Yar-Yur (Las Chimeneas)',  sucursal: 'Inversiones Yar-Yur (Las Chimeneas)',  chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos (Provisional)',    marca: 'MAGGI',      img: 'MAGGI.png',      instalacion: ['POR DEFINIR'] },
-            { id: 16, code: 'tablet_16', brandKey: 'SAVOY',      sucursalKey: 'Río El Cigarral',                      sucursal: 'Río Market El Cigarral',               chainLogo: 'rio.png',               chainLogoAlt: 'logo-RIO.jpg',          ubicacion: 'Miranda — Caracas (Sector El Cigarral)',              marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] }
+            { id: 16, code: 'tablet_16', brandKey: 'SAVOY',      sucursalKey: 'Río El Cigarral',                      sucursal: 'Río Market El Cigarral',               chainLogo: 'rio.png',               chainLogoAlt: 'logo-RIO.jpg',          ubicacion: 'Miranda — Caracas (Sector El Cigarral)',              marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] },
+            { id: 17, code: 'tablet_17', brandKey: 'SAVOY',      sucursalKey: 'Inversiones Yar-Yur',                  sucursal: 'Inversiones Yar-Yur',                  chainLogo: 'logo-YARYUR.png',       chainLogoAlt: 'logo-YARYUR.jpg',       ubicacion: 'Miranda — San Antonio de Los Altos',                  marca: 'SAVOY',      img: 'SAVOY.png',      instalacion: ['POR DEFINIR'] }
         ];
 
         const mesesInstalacionMap = {
@@ -4658,7 +4677,7 @@
         }
 
         /* =========================================================
-           SISTEMA DE ESTADÍSTICAS GENERALES (16 LÍNEAS SUPERPUESTAS)
+           SISTEMA DE ESTADÍSTICAS GENERALES (17 LÍNEAS SUPERPUESTAS)
            ========================================================= */
         const MESES_NOMBRES_STATS = [
             'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -4681,7 +4700,8 @@
             { tabletId: 13, brandKey: 'MAGGI',      brandTitle: 'MAGGI',           brandImg: 'MAGGI.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur (El Parral)',     estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#F9A825', colorVarSucursal: '#7A5C38', colorVarEstado: '#968157' },
             { tabletId: 14, brandKey: 'MAGGI',      brandTitle: 'MAGGI',           brandImg: 'MAGGI.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur (El Bosque)',     estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FDD835', colorVarSucursal: '#9E7F56', colorVarEstado: '#B39C6E' },
             { tabletId: 15, brandKey: 'MAGGI',      brandTitle: 'MAGGI',           brandImg: 'MAGGI.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur (Las Chimeneas)', estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FFEE58', colorVarSucursal: '#B39C6E', colorVarEstado: '#C9B38C' },
-            { tabletId: 16, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'rio.png',              chainTitle: 'Río',                 sucursalName: 'Río El Cigarral',                     estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FF1744', colorVarSucursal: '#1B5E20', colorVarEstado: '#7F5A3C' }
+            { tabletId: 16, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'rio.png',              chainTitle: 'Río',                 sucursalName: 'Río El Cigarral',                     estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FF1744', colorVarSucursal: '#1B5E20', colorVarEstado: '#7F5A3C' },
+            { tabletId: 17, brandKey: 'SAVOY',      brandTitle: 'SAVOY',           brandImg: 'SAVOY.png',      chainLogo: 'logo-YARYUR.png',      chainTitle: 'Inversiones Yar-Yur', sucursalName: 'Inversiones Yar-Yur',                 estadoId: 've-mi', estadoNombre: 'Miranda',          colorVarMarca: '#FF5252', colorVarSucursal: '#5D4037', colorVarEstado: '#A1887F' }
         ];
 
         // Colores base por Marca
@@ -5727,7 +5747,7 @@
             if (statsFilter.category === 'estados') {
                 return hasSubSelection ? ex.colorVarEstado : (COLOR_BASE_ESTADO[ex.estadoId]?.color || ex.colorVarEstado);
             }
-            // Sin pestaña activa: usar colores por marca con variación sutil para distinguir las 16 líneas
+            // Sin pestaña activa: usar colores por marca con variación sutil para distinguir las 17 líneas
             return ex.colorVarMarca;
         }
 
@@ -5872,7 +5892,7 @@
                 labels.push(String(d));
             }
 
-            // Calcular primero las series de las 16 exhibiciones para determinar la cota máxima fija de todos los gráficos filtrados
+            // Calcular primero las series de las 17 exhibiciones para determinar la cota máxima fija de todos los gráficos filtrados
             const allSeriesMap = new Map();
             let globalSingleLineMax = 0;
             statsExhibiciones.forEach(ex => {
