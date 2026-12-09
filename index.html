@@ -1030,6 +1030,30 @@
             }
         }
 
+        /* Botón Ir a la Lista (Esquina inferior izquierda del calendario) */
+        #btn-cal-ir-lista {
+            position: absolute;
+            bottom: 12px;
+            left: 20px;
+            padding: 8px 18px;
+            background: rgba(179, 156, 110, 0.92);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 100;
+            transition: background 0.3s, transform 0.2s;
+            font-size: 0.9rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            outline: none;
+        }
+        #btn-cal-ir-lista:hover {
+            background: rgba(150, 129, 87, 1);
+            transform: translateY(-1px);
+        }
+
         /* Botón Pantalla Completa Reactivo en Esquina Superior Izquierda */
         .btn-fullscreen-toggle {
             position: fixed;
@@ -1833,6 +1857,7 @@
                             <div class="header-top-row">
                                 <div id="chart-title" class="static-title">YAR-YUR SYSTEM</div>
                             </div>
+                            <button type="button" id="btn-cal-ir-lista">Ir a la Lista</button>
                             <button id="btn-ver-tiempo-real" onclick="flipToRealTime()">VER EN TIEMPO REAL</button>
 
                             <div class="top-controls">
@@ -2454,6 +2479,11 @@
         });
 
         document.getElementById('btn-rt-ir-lista').addEventListener('click', (e) => {
+            e.stopPropagation();
+            salirDelMonitorHacia(3);
+        });
+
+        document.getElementById('btn-cal-ir-lista').addEventListener('click', (e) => {
             e.stopPropagation();
             salirDelMonitorHacia(3);
         });
@@ -3943,10 +3973,15 @@
         }
 
         function checkRefreshLiveButton() {
-            const btnVerTiempoReal = document.getElementById('btn-ver-tiempo-real');
-            if (!btnVerTiempoReal) return;
             const isCalendarView = viewState.startsWith('CAL_');
-            btnVerTiempoReal.style.display = isCalendarView ? 'inline-flex' : 'none';
+            const btnVerTiempoReal = document.getElementById('btn-ver-tiempo-real');
+            if (btnVerTiempoReal) {
+                btnVerTiempoReal.style.display = isCalendarView ? 'inline-flex' : 'none';
+            }
+            const btnCalIrLista = document.getElementById('btn-cal-ir-lista');
+            if (btnCalIrLista) {
+                btnCalIrLista.style.display = isCalendarView ? 'inline-block' : 'none';
+            }
         }
 
         function updateDashboardView(skipAnim = false) {
@@ -3957,12 +3992,14 @@
             const btnVolverMapa = document.getElementById('btn-volver-mapa');
             const btnAtrasGrafico = document.getElementById('btn-atras-grafico');
             const btnVerTiempoReal = document.getElementById('btn-ver-tiempo-real');
+            const btnCalIrLista = document.getElementById('btn-cal-ir-lista');
 
             const isBarChartView = viewState.startsWith('CHART_');
             const isCalendarView = viewState.startsWith('CAL_');
             if (btnVolverMapa) btnVolverMapa.style.display = isBarChartView ? 'none' : 'block';
             if (btnAtrasGrafico) btnAtrasGrafico.style.display = isBarChartView ? 'block' : 'none';
             if (btnVerTiempoReal) btnVerTiempoReal.style.display = isCalendarView ? 'inline-flex' : 'none';
+            if (btnCalIrLista) btnCalIrLista.style.display = isCalendarView ? 'inline-block' : 'none';
 
             if(viewState === 'CHART_HOUR') {
                 document.getElementById('view-chart-container').classList.add('active');
